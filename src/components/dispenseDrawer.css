@@ -1,0 +1,99 @@
+.drawer-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 1000;
+}
+
+.drawer {
+  width: 480px;
+  max-width: 90vw;
+
+  height: calc(100vh - 10px);
+            /* full viewport height */
+  max-height: 100vh;        /* prevents overflow issues */
+
+  background: white;
+  padding: 20px;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  animation: slideIn 0.25s ease;
+}
+
+
+
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.drawer-section {
+  margin-top: 20px;
+}
+
+.chain-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+}
+
+.chain-table th,
+.chain-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px;
+}
+/* Chain status badges */
+
+.chain-badge {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  display: inline-block;
+}
+
+.chain-badge.original {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.chain-badge.reversal {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.chain-badge.corrected {
+  background: #dcfce7;
+  color: #166534;
+}
+.chain-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 10px;
+  table-layout: fixed; /* prevents overflow expansion */
+}
+
+.chain-table th,
+.chain-table td {
+  border-bottom: 1px solid #e2e8f0;
+  padding: 8px;
+  word-wrap: break-word;
+}
+.chain-table th:nth-child(3),
+.chain-table td:nth-child(3) {
+  width: 90px;
+}

@@ -7,10 +7,21 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Dependencies
 node_modules
+
+# Build output
 dist
 dist-ssr
+
+# Environment variables
+.env
 *.local
+
+# Weird/generated files (cleanup)
+npm
+tsc
+controlcaire-frontend@0.0.0
 
 # Editor directories and files
 .vscode/*

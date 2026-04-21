@@ -1,0 +1,64 @@
+/* src/layout/layout.css */
+
+.layout-container {
+  display: flex;
+  min-height: 100vh;   /* not fixed height */
+  width: 100%;
+}
+
+.sidebar {
+  width: 240px;
+  background-color: #0f172a; /* deeper modern navy */
+  color: #f8fafc;            /* very light text */
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+}
+
+.sidebar-title {
+  margin-bottom: 24px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #e2e8f0;
+}
+
+.sidebar-link {
+  text-decoration: none;
+  color: #e2e8f0;     /* brighter */
+  padding: 10px 12px;
+  border-radius: 6px;
+  transition: all 0.2s ease;
+}
+
+.sidebar-link:hover {
+  background-color: #1e293b;
+  color: #ffffff;
+}
+
+.sidebar-link.active {
+  background-color: #2563eb;  /* blue highlight */
+  color: white;
+  font-weight: 600;
+}
+
+
+.layout-content {
+  flex: 1;                 /* take ALL remaining width */
+  display: flex;
+  flex-direction: column;
+  background-color: #f1f5f9;
+  min-width: 0;            /* important for flex overflow issues */
+}
+
+.topbar {
+  background: white;
+  padding: 15px 20px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.page-content {
+  flex: 1;
+  padding: 20px;
+  overflow-y: auto;
+  width: 100%;
+}

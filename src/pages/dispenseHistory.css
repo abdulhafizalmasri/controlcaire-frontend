@@ -1,0 +1,277 @@
+/* =====================================================
+   PAGE CONTAINER
+===================================================== */
+
+.history-container {
+  padding: 30px;
+}
+
+/* =====================================================
+   FILTER BAR
+===================================================== */
+
+.filter-container {
+  background: white;
+  padding: 16px 20px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.filter-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  flex-direction: column;
+  min-width: 150px;
+}
+
+.filter-group label {
+  font-size: 12px;
+  margin-bottom: 4px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+.filter-group input,
+.filter-group select {
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  font-size: 14px;
+  transition: 0.2s ease;
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.filter-group input:disabled {
+  background: #f1f5f9;
+  cursor: not-allowed;
+}
+
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.search-btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  border: none;
+  background: #2563eb;
+  color: white;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.search-btn:hover {
+  background: #1e40af;
+}
+
+/* =====================================================
+   TABLE
+===================================================== */
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+}
+
+.history-table th,
+.history-table td {
+  padding: 12px 14px;
+  text-align: left;
+  border-bottom: 1px solid #e2e8f0;
+  font-size: 14px;
+}
+
+.history-table th {
+  background: #f8fafc;
+  font-weight: 600;
+  color: #334155;
+}
+
+.history-table tbody tr:hover {
+  background-color: #f8fafc;
+}
+
+.clickable-row {
+  cursor: pointer;
+}
+
+/* =====================================================
+   CELL FORMATTING
+===================================================== */
+
+.center-cell {
+  text-align: center;
+}
+
+.date-cell {
+  white-space: nowrap;
+  color: #475569;
+}
+
+/* =====================================================
+   STATUS BADGES
+===================================================== */
+
+.status {
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 500;
+  display: inline-block;
+}
+
+.status.normal {
+  background: #e2e8f0;
+  color: #334155;
+}
+
+.status.reversal {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.status.corrected {
+  background: #dcfce7;
+  color: #166534;
+}
+
+/* =====================================================
+   CORRECT BUTTON
+===================================================== */
+
+.correct-btn {
+  padding: 4px 10px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: none;
+  background: #f59e0b;
+  color: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.correct-btn:hover {
+  background: #d97706;
+}
+
+/* =====================================================
+   PAGINATION (READY FOR NEXT STEP)
+===================================================== */
+
+.pagination-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pagination-info {
+  font-size: 13px;
+  color: #64748b;
+}
+
+.pagination-controls {
+  display: flex;
+  gap: 8px;
+}
+
+.page-btn {
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid #e2e8f0;
+  background: white;
+  cursor: pointer;
+  transition: 0.2s ease;
+  font-size: 13px;
+}
+
+.page-btn:hover {
+  background: #f1f5f9;
+}
+
+.page-btn.active {
+  background: #2563eb;
+  color: white;
+  border-color: #2563eb;
+}
+/* ===============================
+   AUTOCOMPLETE
+================================= */
+
+.autocomplete {
+  position: relative;
+}
+
+.autocomplete-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 100%;
+  background: white;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 999;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.autocomplete-item {
+  padding: 8px 10px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.autocomplete-item:hover {
+  background-color: #f1f5f9;
+}
+.filter-actions {
+  display: flex;
+  align-items: flex-end;
+}
+
+.clear-btn {
+  background: #f3f4f6;
+  border: 1px solid #d1d5db;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: 0.2s ease;
+}
+
+.clear-btn:hover {
+  background: #e5e7eb;
+}
+.export-btn {
+  background-color: #1d4ed8;
+  color: white;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-left: 10px;
+  font-weight: 500;
+}
+
+.export-btn:hover {
+  background-color: #1e40af;
+}
