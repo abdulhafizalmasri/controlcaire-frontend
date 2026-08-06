@@ -8,6 +8,7 @@ export default function Login() {
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
   const [error, setError] = useState("");
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -15,7 +16,7 @@ export default function Login() {
     setError("");
 
     try {
-      await login(username, password);
+      await login(username, password, rememberMe);
       navigate("/dashboard");
     } catch {
       setError("Invalid username or password");
@@ -28,10 +29,14 @@ export default function Login() {
         onSubmit={handleSubmit}
         className="bg-white p-6 rounded shadow w-80"
       >
-        <h2 className="text-xl font-semibold mb-4">Login</h2>
+        <h2 className="text-xl font-semibold mb-4">
+          Login
+        </h2>
 
         {error && (
-          <p className="text-red-600 text-sm mb-3">{error}</p>
+          <p className="text-red-600 text-sm mb-3">
+            {error}
+          </p>
         )}
 
         <input
@@ -43,11 +48,20 @@ export default function Login() {
 
         <input
           type="password"
-          className="border p-2 w-full mb-4"
+          className="border p-2 w-full mb-3"
           placeholder="Password"
           value={password}
           onChange={(e) => setPassword(e.target.value)}
         />
+
+        <label className="flex items-center gap-2 mb-4 text-sm">
+          <input
+            type="checkbox"
+            checked={rememberMe}
+            onChange={(e) => setRememberMe(e.target.checked)}
+          />
+          Remember me
+        </label>
 
         <button
           type="submit"

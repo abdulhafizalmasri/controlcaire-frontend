@@ -11,7 +11,7 @@ export default function Sidebar() {
     Pharmacist: [
       { label: "Dashboard", path: "/dashboard" },
       { label: "Prescriptions", path: "/prescriptions" },
-      { label: "Dispense", path: "/dispense" },
+      { label: "Inventory Intelligence", path: "/inventory-intelligence" },
       { label: "Inventory", path: "/inventory" },
       { label: "Reports", path: "/reports" },
     ],

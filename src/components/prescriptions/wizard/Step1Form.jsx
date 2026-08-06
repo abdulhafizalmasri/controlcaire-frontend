@@ -14,7 +14,7 @@ export default function Step1Form({ formData, setFormData, onNext }) {
     items = []
   } = formData;
 
-  console.log("ITEM STATE FULL:", JSON.stringify(items, null, 2));
+  
 
   /* --------------------------------------------------
      🔹 SAFE Update Item (FIXED - FUNCTIONAL)
@@ -226,11 +226,30 @@ export default function Step1Form({ formData, setFormData, onNext }) {
           <div key={index} className="border p-4 rounded space-y-3">
 
             <MedicationSearch
-              value={item.medId}
-              onSelect={(med) =>
-                updateItem(index, "medId", med.med_id)
-              }
-            />
+  onSelect={(med) => {
+
+    setFormData(prev => ({
+
+      ...prev,
+
+      items: prev.items.map((item, i) =>
+
+        i === index
+          ? {
+              ...item,
+
+              medId: med.med_id,
+
+              medication: med
+            }
+
+          : item
+      )
+
+    }));
+
+  }}
+/>
 
             <Input
               label="Units per Day"

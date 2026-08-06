@@ -1,4 +1,3 @@
-// src/layout/DashboardLayout.tsx
 import { Outlet } from "react-router-dom";
 import Sidebar from "./Sidebar";
 import { useAuth } from "../auth/AuthContext";
@@ -13,25 +12,33 @@ export default function DashboardLayout() {
 
       <div className="layout-content">
         <div className="topbar">
-
-          <h2>Controlcaire</h2>
+          <div>
+            <h2 className="topbar-title">ControlCaire</h2>
+            <p className="topbar-subtitle">
+              Smart Pharmacy Monitoring Platform
+            </p>
+          </div>
 
           {user && (
             <div className="topbar-user">
-              <span className="topbar-username">
-                {user.username}
-              </span>
+              <div className="topbar-user-info">
+                <span className="topbar-username">
+                  {user.username}
+                </span>
 
-              <span className="topbar-role">
-                {user.role}
-              </span>
+                <span className="topbar-role">
+                  {user.role}
+                </span>
+              </div>
 
-              <button className="topbar-logout" onClick={logout}>
+              <button
+                className="topbar-logout"
+                onClick={logout}
+              >
                 Logout
               </button>
             </div>
           )}
-
         </div>
 
         <div className="page-content">

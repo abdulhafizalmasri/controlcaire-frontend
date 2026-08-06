@@ -25,6 +25,7 @@ export default function MedicationSearch({ onSelect }) {
             }
           }
         );
+        
 
         setResults(res.data.data || []);
 
@@ -56,6 +57,7 @@ export default function MedicationSearch({ onSelect }) {
               key={med.med_id}
               className="px-3 py-2 hover:bg-gray-100 cursor-pointer"
               onClick={() => {
+               
                 setQuery(med.display_name);
                 setResults([]);
                 onSelect(med); // ✅ FIXED

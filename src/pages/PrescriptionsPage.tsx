@@ -2,6 +2,7 @@ import { useState } from "react";
 import PrescriptionListPanel from "../components/prescriptions/PrescriptionListPanel";
 import PrescriptionWorkspace from "../components/prescriptions/PrescriptionWorkspace";
 import PrescriptionWizard from "../components/prescriptions/PrescriptionWizard";
+import PrescriptionCreateLayout from "../components/prescriptions/PrescriptionCreateLayout"; // ✅ ADD THIS
 import { useAuth } from "../auth/AuthContext";
 
 export default function PrescriptionsPage() {
@@ -21,8 +22,11 @@ export default function PrescriptionsPage() {
     setMode("create");
   };
 
+  // ✅ MUST be here (outside JSX)
+  const USE_NEW_LAYOUT = true;
+
   return (
-    <div className="flex h-full">
+    <div className="flex h-screen overflow-hidden">
 
       {/* LEFT PANEL */}
       <PrescriptionListPanel
@@ -32,10 +36,12 @@ export default function PrescriptionsPage() {
       />
 
       {/* RIGHT PANEL */}
-      <div className="flex-1 p-8 overflow-auto w-full">
+      <div className="flex-1 p-8 overflow-auto h-full">
 
         {mode === "create" && user?.role === "Pharmacist" && (
-          <PrescriptionWizard onCancel={() => setMode("view")} />
+          USE_NEW_LAYOUT
+            ? <PrescriptionCreateLayout onCancel={() => setMode("view")} />
+            : <PrescriptionWizard onCancel={() => setMode("view")} />
         )}
 
         {mode === "view" && selectedPrescriptionId && (

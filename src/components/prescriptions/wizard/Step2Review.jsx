@@ -46,7 +46,13 @@ export default function Step2Review({
 
           <div key={index} className="border rounded p-4 bg-gray-50 space-y-2">
 
-            <ReviewRow label="Medication ID" value={item.medId} />
+            <ReviewRow
+    label="Medication"
+    value={
+        item.medication?.display_name ||
+        `Medication #${item.medId}`
+    }
+/>
             <ReviewRow label="Units per Day" value={item.unitsPerDay} />
             <ReviewRow label="Duration (Months)" value={item.durationMonths} />
             <ReviewRow label="Authorized Boxes" value={item.calculatedQty} />
